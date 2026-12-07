@@ -654,10 +654,14 @@ html[data-theme="dark"] .site-nav {
   }
 }
 
-/* ---------- side-by-side code comparison (GitHub split view) ---------- */
+/* ---------- side-by-side code comparison (wsdiff style) ---------- */
 
 .sbs {
   margin-top: 1em;
+  display: grid;
+  grid-template-columns: min-content 1fr min-content 1fr;
+  align-items: stretch;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
@@ -667,9 +671,9 @@ html[data-theme="dark"] .site-nav {
   line-height: 1.6;
 }
 
-.sbs-head {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.sbs-title {
+  grid-column: 1 / -1;
+  display: flex;
   background: var(--paper-soft);
   border-bottom: 1px solid var(--line);
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -679,84 +683,87 @@ html[data-theme="dark"] .site-nav {
   color: var(--accent);
 }
 
-.sbs-head span {
+.sbs-title span {
+  flex: 1;
   padding: 6px 14px 4px;
 }
 
-.sbs-head span + span {
+.sbs-title span + span {
   border-left: 1px solid var(--line);
 }
 
-.sbs-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
+/* line-number gutter */
 
-.sbs-row + .sbs-row {
-  border-top: 1px solid var(--line);
-}
-
-.sbs-cell {
-  display: flex;
-  min-width: 0;
-  min-height: 1.6em;
-  padding: 1px 0;
-}
-
-.sbs-cell + .sbs-cell {
-  border-left: 1px solid var(--line);
-}
-
-.sbs-cell .ln {
-  flex: none;
-  width: 2.6em;
-  padding-right: 10px;
+.sbs-lineno {
+  position: relative;
+  min-width: 2.6em;
+  padding: 1px 8px 1px 10px;
   text-align: right;
-  color: var(--accent-light);
-  opacity: 0.75;
-  user-select: none;
-}
-
-.sbs-cell .code {
-  flex: 1;
-  min-width: 0;
-  padding-right: 12px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.sbs-cell.empty {
+  color: var(--muted);
   background: var(--paper-soft);
+  border-right: 1px solid var(--line);
+  user-select: none;
+  overflow: clip;
 }
 
-.sbs-cell::before {
+/* continuation arrows appear when a code line wraps onto more rows */
+.sbs-lineno::after {
+  content: "\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3\a\21B3";
+  white-space: pre;
+  position: absolute;
+  right: 3px;
+  color: var(--accent-light);
+  font-size: 0.72em;
+}
+
+.sbs-lineno.sbs-empty::after {
   content: none;
+}
+
+/* code line: hanging indent so wraps align under the code start */
+
+.sbs-line {
+  min-width: 12em;
+  padding: 1px 12px 1px calc(2.6em + 12px);
+  text-indent: calc(-2.6em - 12px);
+}
+
+.sbs-line > span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sbs-empty {
+  background: var(--paper-soft);
 }
 
 @media (max-width: 640px) {
   .sbs {
     font-size: 0.72rem;
   }
-  .sbs-head {
+  .sbs-title {
     display: none;
   }
-  .sbs-row {
-    grid-template-columns: 1fr;
+  /* stack the two panes: the flat spans re-flow into (lineno, code) pairs */
+  .sbs {
+    grid-template-columns: min-content 1fr;
   }
-  .sbs-cell + .sbs-cell {
-    border-left: 0;
-    border-top: 1px dashed var(--line);
+  .sbs-lineno.sbs-left {
+    border-left: 2px solid var(--accent-light);
   }
-  .sbs-cell::before {
-    content: attr(data-lang);
-    display: block;
-    width: 100%;
-    padding: 3px 12px 2px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-size: 0.9rem;
+  .sbs-lineno.sbs-right {
+    border-left: 2px solid var(--link);
+  }
+  .sbs-lineno::before {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
     color: var(--accent);
-    border-bottom: 1px dotted var(--line);
+  }
+  .sbs-lineno.sbs-left::before {
+    content: "py ";
+  }
+  .sbs-lineno.sbs-right::before {
+    content: "c++ ";
   }
 }
 

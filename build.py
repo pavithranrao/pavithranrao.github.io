@@ -61,27 +61,24 @@ def _hl(line: str, lexer) -> str:
 
 
 def sbs_html(py_code: list, cpp_code: list) -> str:
-    """GitHub split-view style table: Python left, C++ right, row aligned."""
+    """wsdiff-style split view: one flat grid of gutter/code spans,
+    Python left, C++ right, row aligned."""
     n = max(len(py_code), len(cpp_code))
-    rows = []
+    parts = ["<div class=\"sbs\">",
+             "<div class=\"sbs-title\"><span>Python</span><span>C++</span></div>"]
     for i in range(n):
-        cells = []
-        for lang, code, lexer in (("Python", py_code, _PY), ("C++", cpp_code, _CPP)):
+        for lang, code, lexer, side in (("Python", py_code, _PY, "left"),
+                                        ("C++", cpp_code, _CPP, "right")):
             if i < len(code):
-                ln = f'<span class="ln">{i + 1}</span>'
-                body = f'<span class="code">{_hl(code[i], lexer)}</span>'
-                cells.append(f'<div class="sbs-cell" data-lang="{lang}">{ln}{body}</div>')
+                parts.append(f'<span class="sbs-lineno sbs-{side}">{i + 1}</span>')
+                parts.append(f'<span class="sbs-line sbs-{side}" data-lang="{lang}">'
+                             f'{_hl(code[i], lexer)}</span>')
             else:
-                # shorter side gets a padded pane, like GitHub's empty diff half
-                cells.append(f'<div class="sbs-cell empty" data-lang="{lang}">'
-                             '<span class="ln"></span><span class="code"></span></div>')
-        rows.append('<div class="sbs-row">' + "".join(cells) + "</div>")
-    return (
-        '<div class="sbs">\n'
-        '<div class="sbs-head"><span>Python</span><span>C++</span></div>\n'
-        + "\n".join(rows)
-        + "\n</div>"
-    )
+                # shorter side gets a shaded empty pane, like wsdiff's placeholders
+                parts.append(f'<span class="sbs-lineno sbs-{side} sbs-empty"></span>')
+                parts.append(f'<span class="sbs-line sbs-{side} sbs-empty"></span>')
+    parts.append("</div>")
+    return "\n".join(parts)
 
 
 def pair_to_sbs(text: str) -> str:

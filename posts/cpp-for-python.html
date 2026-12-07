@@ -44,59 +44,155 @@
 <p>I wanted a quick document that compares the two languages side by side. Skim it to refresh your memory on key C++ concepts without spending hours poring over dry technical manuals. It's nowhere near as complete as https://en.cppreference.com/, it just aims to get you started quickly. Each example shows Python on the left and the C++ equivalent on the right, row by row, the way GitHub renders a pull request.</p>
 <h2>Primitive Types</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.1</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="n">char</span> <span class="o">=</span> <span class="s1">&#39;a&#39;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="kt">char</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;abc&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="n">string</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// #include &lt;string.h&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="kt">bool</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="n">x</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">nullptr_t</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// #include &lt;cstddef&gt;</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.1</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.1</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="n">char</span> <span class="o">=</span> <span class="s1">&#39;a&#39;</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">char</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;abc&quot;</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">string</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// #include &lt;string.h&gt;</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">bool</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">nullptr_t</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// #include &lt;cstddef&gt;</span></span>
 </div>
 
 <h2>Int</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="c1"># str to int</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">&quot;10&quot;</span><span class="p">)</span>  <span class="c1"># 10</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="c1">// string to int</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="c1"># int to str</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="s">&quot;10&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">// 10</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">number</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>    <span class="c1"># &quot;42&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="c1">// int to string</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="n">string</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;42&quot;</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># str to int</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">&quot;10&quot;</span><span class="p">)</span>  <span class="c1"># 10</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// string to int</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># int to str</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="s">&quot;10&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">// 10</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">number</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>    <span class="c1"># &quot;42&quot;</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// int to string</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">string</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;42&quot;</span></span>
 </div>
 
 <h2>Float</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="c1"># str to int</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">num</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;10.1&quot;</span><span class="p">)</span>  <span class="c1"># 10.1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="c1">// string to int</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="c1"># int to str</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stof</span><span class="p">(</span><span class="s">&quot;10.1&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">// 10.1</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">number</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mf">42.24</span><span class="p">)</span>    <span class="c1"># &quot;42.24&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="kt">double</span><span class="w"> </span><span class="n">num_double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stod</span><span class="p">(</span><span class="s">&quot;10.1&quot;</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="c1">// int to string</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="n">string</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="mf">42.24</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;42.24&quot;</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># str to int</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">num</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;10.1&quot;</span><span class="p">)</span>  <span class="c1"># 10.1</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// string to int</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># int to str</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stof</span><span class="p">(</span><span class="s">&quot;10.1&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">// 10.1</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">number</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mf">42.24</span><span class="p">)</span>    <span class="c1"># &quot;42.24&quot;</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">double</span><span class="w"> </span><span class="n">num_double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stod</span><span class="p">(</span><span class="s">&quot;10.1&quot;</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// int to string</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">string</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="mf">42.24</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;42.24&quot;</span></span>
 </div>
 
 <h3>Division and Modulo</h3>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">quotient</span><span class="p">,</span> <span class="n">reminder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">quotient</span><span class="p">,</span><span class="w"> </span><span class="n">reminder</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">div</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="c1"># quotient = 3, reminder = 1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="c1">//  quotient = 3, reminder = 1</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">quotient</span><span class="p">,</span> <span class="n">reminder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">quotient</span><span class="p">,</span><span class="w"> </span><span class="n">reminder</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">div</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># quotient = 3, reminder = 1</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">//  quotient = 3, reminder = 1</span></span>
 </div>
 
 <h2>Char</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="c1"># int to char</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="c1">// int to char</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">asciiValue</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">65</span><span class="p">;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">asciiValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="n">character</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">asciiValue</span><span class="p">);</span>  <span class="c1"># &quot;A&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="kt">char</span><span class="w"> </span><span class="n">character</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">char</span><span class="p">(</span><span class="n">asciiValue</span><span class="p">);</span><span class="w">  </span><span class="c1">// &#39;A&#39;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="c1"># char to int (ascii ordinal)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="c1">// char to int (ascii ordinal)</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="n">a</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;a&#39;</span><span class="p">;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="kt">char</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code"><span class="n">int_a</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>                <span class="c1"># 97</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">int_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">                </span><span class="c1">// 97</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">int_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">               </span><span class="c1">// 97</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># int to char</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// int to char</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">asciiValue</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">65</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">asciiValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">character</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="n">asciiValue</span><span class="p">);</span>  <span class="c1"># &quot;A&quot;</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">char</span><span class="w"> </span><span class="n">character</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">char</span><span class="p">(</span><span class="n">asciiValue</span><span class="p">);</span><span class="w">  </span><span class="c1">// &#39;A&#39;</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># char to int (ascii ordinal)</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// char to int (ascii ordinal)</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;a&#39;</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">char</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">int_a</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>                <span class="c1"># 97</span></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">int_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">                </span><span class="c1">// 97</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">int_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">               </span><span class="c1">// 97</span></span>
 </div>
 
 <h2>String</h2>
@@ -104,41 +200,128 @@
 <p><code>str</code> in Python is immutable, whereas <code>string</code> in C++ is mutable</p>
 </blockquote>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">hello</span> <span class="o">=</span> <span class="s2">&quot;Hello&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span> <span class="c1"># 5</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="n">char_at_1</span><span class="p">:</span> <span class="nb">chr</span> <span class="o">=</span> <span class="n">hello</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># &#39;e&#39;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">hello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hello</span><span class="p">.</span><span class="n">length</span><span class="p">();</span><span class="w">  </span><span class="c1">// 5</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="c1"># check equality</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="c1">// `hello.size()` also works</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code"><span class="n">hello</span> <span class="o">==</span> <span class="s2">&quot;Hello&quot;</span> <span class="c1"># True</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">8</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="c1">// check equality</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">9</span><span class="code"><span class="c1"># string concatenation</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"><span class="n">hello</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// true</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">10</span><span class="code"><span class="n">hello</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span> <span class="o">+</span> <span class="s2">&quot;World!&quot;</span> <span class="c1"># &quot;Hello, World!&quot;</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">11</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"><span class="c1">// string concatenation</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">12</span><span class="code"><span class="c1"># emptyness check</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="n">hello</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;World!&quot;</span><span class="w"> </span><span class="c1">// &quot;Hello, World!&quot;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">13</span><span class="code"><span class="s2">&quot;&quot;</span> <span class="ow">is</span> <span class="kc">None</span> <span class="c1"># True</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">14</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"><span class="kt">char</span><span class="w"> </span><span class="n">char_at_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hello</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="c1">// &#39;e&#39;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">15</span><span class="code"><span class="c1"># str in list of chars</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">16</span><span class="code"><span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span>     <span class="c1"># [&#39;H&#39;, &#39;e&#39;, &#39;l&#39;, &#39;l&#39;, &#39;o&#39;]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">16</span><span class="code"><span class="c1">// emptyness check</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">17</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">17</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">emptyString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">18</span><span class="code"><span class="n">emptyString</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="c1">// true</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">19</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">20</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">(</span><span class="n">str</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">str</span><span class="p">.</span><span class="n">end</span><span class="p">());</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">21</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">22</span><span class="code"><span class="c1">// eq</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">23</span><span class="code"><span class="c1">// std::copy(str.begin(), str.end(), std::back_inserter(data));</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">hello</span> <span class="o">=</span> <span class="s2">&quot;Hello&quot;</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span> <span class="c1"># 5</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">char_at_1</span><span class="p">:</span> <span class="nb">chr</span> <span class="o">=</span> <span class="n">hello</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># &#39;e&#39;</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">hello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hello</span><span class="p">.</span><span class="n">length</span><span class="p">();</span><span class="w">  </span><span class="c1">// 5</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># check equality</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// `hello.size()` also works</span></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">hello</span> <span class="o">==</span> <span class="s2">&quot;Hello&quot;</span> <span class="c1"># True</span></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">8</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// check equality</span></span>
+<span class="sbs-lineno sbs-left">9</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># string concatenation</span></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">hello</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// true</span></span>
+<span class="sbs-lineno sbs-left">10</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">hello</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span> <span class="o">+</span> <span class="s2">&quot;World!&quot;</span> <span class="c1"># &quot;Hello, World!&quot;</span></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">11</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// string concatenation</span></span>
+<span class="sbs-lineno sbs-left">12</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># emptyness check</span></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">hello</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;World!&quot;</span><span class="w"> </span><span class="c1">// &quot;Hello, World!&quot;</span></span>
+<span class="sbs-lineno sbs-left">13</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="s2">&quot;&quot;</span> <span class="ow">is</span> <span class="kc">None</span> <span class="c1"># True</span></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">14</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">char</span><span class="w"> </span><span class="n">char_at_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hello</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="c1">// &#39;e&#39;</span></span>
+<span class="sbs-lineno sbs-left">15</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># str in list of chars</span></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">16</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span>     <span class="c1"># [&#39;H&#39;, &#39;e&#39;, &#39;l&#39;, &#39;l&#39;, &#39;o&#39;]</span></span>
+<span class="sbs-lineno sbs-right">16</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// emptyness check</span></span>
+<span class="sbs-lineno sbs-left">17</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">17</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">emptyString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">18</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">emptyString</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="c1">// true</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">19</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">20</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">(</span><span class="n">str</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">str</span><span class="p">.</span><span class="n">end</span><span class="p">());</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">21</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">22</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// eq</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">23</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// std::copy(str.begin(), str.end(), std::back_inserter(data));</span></span>
 </div>
 
 <h2>Bool</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">a</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="kt">bool</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">b</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="kt">bool</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="n">a</span> <span class="ow">and</span> <span class="n">b</span> <span class="c1"># False</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="n">a</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="c1">// false</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">a</span> <span class="ow">or</span> <span class="n">b</span>  <span class="c1"># True</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="n">a</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">  </span><span class="c1">// true</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="ow">not</span> <span class="n">a</span>   <span class="c1"># False</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="k">not</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">   </span><span class="c1">// false</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">bool</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">b</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">bool</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span> <span class="ow">and</span> <span class="n">b</span> <span class="c1"># False</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="c1">// false</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span> <span class="ow">or</span> <span class="n">b</span>  <span class="c1"># True</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">  </span><span class="c1">// true</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="ow">not</span> <span class="n">a</span>   <span class="c1"># False</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">not</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">   </span><span class="c1">// false</span></span>
 </div>
 
 <p>In <code>Python</code>
@@ -243,138 +426,471 @@ Source: https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-o
 <hr />
 <h2>Lists, Iterators</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>  <span class="c1"># [3, 2, 1]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span><span class="c1">  # std::reverse</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>      <span class="c1"># 3</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="c1">// inplace reverse</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code">  <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">end</span><span class="p">());</span><span class="w"> </span><span class="c1">// {3, 2, 1}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">8</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">9</span><span class="code"><span class="n">list_of_3_same_value_100</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"><span class="n">a</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">10</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">11</span><span class="code"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">12</span><span class="code"><span class="n">a</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="c1"># (index, value) # [1, 2, 3, 4, 5]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">13</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">14</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">15</span><span class="code"><span class="c1"># look at last element</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list_of_3_same_value_100</span><span class="w"> </span><span class="p">(</span><span class="cm">/*size=*/</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="cm">/*value=*/</span><span class="mi">100</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">16</span><span class="code"><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># 5</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">16</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">17</span><span class="code"><span class="n">a</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span> <span class="c1"># 5 and `a` becomes [1, 2, 3, 4]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">17</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">18</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">18</span><span class="code"><span class="n">a</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">  </span><span class="c1">// {1, 2, 3, 4, 5}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">19</span><span class="code"><span class="c1">// insert from the end will also work</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">20</span><span class="code"><span class="c1">// a.insert(a.end() - 1, 10);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">21</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">22</span><span class="code"><span class="c1">// look at last element</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">23</span><span class="code"><span class="n">a</span><span class="p">.</span><span class="n">back</span><span class="p">()</span><span class="w">  </span><span class="c1">// 5</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">24</span><span class="code"><span class="n">a</span><span class="p">.</span><span class="n">pop_back</span><span class="p">()</span><span class="w">   </span><span class="c1">// doesn&#39;t return 5 and `a` becomes [1, 2, 3, 4]</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">25</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">26</span><span class="code"></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>  <span class="c1"># [3, 2, 1]</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span><span class="c1">  # std::reverse</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>      <span class="c1"># 3</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// inplace reverse</span></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"> <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">end</span><span class="p">());</span><span class="w"> </span><span class="c1">// {3, 2, 1}</span></span>
+<span class="sbs-lineno sbs-left">8</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">9</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">list_of_3_same_value_100</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left">10</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">11</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left">12</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="c1"># (index, value) # [1, 2, 3, 4, 5]</span></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">13</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left">14</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">15</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># look at last element</span></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list_of_3_same_value_100</span><span class="w"> </span><span class="p">(</span><span class="cm">/*size=*/</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="cm">/*value=*/</span><span class="mi">100</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left">16</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># 5</span></span>
+<span class="sbs-lineno sbs-right">16</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">17</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span> <span class="c1"># 5 and `a` becomes [1, 2, 3, 4]</span></span>
+<span class="sbs-lineno sbs-right">17</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left">18</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">18</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">  </span><span class="c1">// {1, 2, 3, 4, 5}</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">19</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// insert from the end will also work</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">20</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// a.insert(a.end() - 1, 10);</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">21</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">22</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// look at last element</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">23</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="p">.</span><span class="n">back</span><span class="p">()</span><span class="w">  </span><span class="c1">// 5</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">24</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">a</span><span class="p">.</span><span class="n">pop_back</span><span class="p">()</span><span class="w">   </span><span class="c1">// doesn&#39;t return 5 and `a` becomes [1, 2, 3, 4]</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">25</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">26</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
 </div>
 
 <hr />
 <h2>HashMap</h2>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="n">unordered_map</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">}};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="nb">map</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="nb">map</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="w">    </span><span class="c1">// equivalent to defaultdict</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="nb">map</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="w">    </span><span class="c1">// inserts key, value if the key is not found in the `map`</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">emplace_pair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">.</span><span class="n">emplace</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;map[&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;] -&gt; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">8</span><span class="code">  <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;map[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] -&gt; </span><span class="si">{</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">9</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">10</span><span class="code"><span class="c1"># map[0] -&gt; 0</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"><span class="c1">// map[0] -&gt; 0</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">11</span><span class="code"><span class="c1"># map[1] -&gt; 1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"><span class="c1">// map[1] -&gt; 1</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">12</span><span class="code"><span class="c1"># map[2] -&gt; 3</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="c1">// map[2] -&gt; 3</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">13</span><span class="code"><span class="c1"># map[3] -&gt; 0</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"><span class="c1">// map[3] -&gt; 0</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">14</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">15</span><span class="code"><span class="c1"># check key exists</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"><span class="c1">// C++20 introduced contains</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">16</span><span class="code"><span class="mi">5</span> <span class="ow">in</span> <span class="nb">map</span>  <span class="c1"># False</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">16</span><span class="code"><span class="n">map</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">            </span><span class="c1">// false</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">17</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">17</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">18</span><span class="code"><span class="c1"># deleting a key</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">18</span><span class="code"><span class="c1">// for C++17 and below</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">19</span><span class="code"><span class="k">del</span> <span class="nb">map</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">19</span><span class="code"><span class="n">map</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">map</span><span class="p">.</span><span class="n">end</span><span class="p">()</span><span class="w">  </span><span class="c1">// true iff the key exists</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">20</span><span class="code"><span class="w">                          </span><span class="c1">// false</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">21</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">22</span><span class="code"><span class="cp"># deleting a key</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">23</span><span class="code"><span class="n">map</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">unordered_map</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">}};</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">map</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">map</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="c1">// equivalent to defaultdict</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">map</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="c1">// inserts key, value if the key is not found in the `map`</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">emplace_pair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">.</span><span class="n">emplace</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;map[&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;] -&gt; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">8</span>
+<span class="sbs-line sbs-left" data-lang="Python"> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;map[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] -&gt; </span><span class="si">{</span><span class="nb">map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left">9</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">10</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># map[0] -&gt; 0</span></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// map[0] -&gt; 0</span></span>
+<span class="sbs-lineno sbs-left">11</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># map[1] -&gt; 1</span></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// map[1] -&gt; 1</span></span>
+<span class="sbs-lineno sbs-left">12</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># map[2] -&gt; 3</span></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// map[2] -&gt; 3</span></span>
+<span class="sbs-lineno sbs-left">13</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># map[3] -&gt; 0</span></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// map[3] -&gt; 0</span></span>
+<span class="sbs-lineno sbs-left">14</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">15</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># check key exists</span></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// C++20 introduced contains</span></span>
+<span class="sbs-lineno sbs-left">16</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="mi">5</span> <span class="ow">in</span> <span class="nb">map</span>  <span class="c1"># False</span></span>
+<span class="sbs-lineno sbs-right">16</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">map</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">            </span><span class="c1">// false</span></span>
+<span class="sbs-lineno sbs-left">17</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">17</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">18</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># deleting a key</span></span>
+<span class="sbs-lineno sbs-right">18</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// for C++17 and below</span></span>
+<span class="sbs-lineno sbs-left">19</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="k">del</span> <span class="nb">map</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span></span>
+<span class="sbs-lineno sbs-right">19</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">map</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">map</span><span class="p">.</span><span class="n">end</span><span class="p">()</span><span class="w">  </span><span class="c1">// true iff the key exists</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">20</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">                          </span><span class="c1">// false</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">21</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">22</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp"># deleting a key</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">23</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">map</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span></span>
 </div>
 
 <hr />
 <h2>Swap</h2>
 <p>The swap in Python is just amazing. Why can't all the other languages copy this! In C++'s defense <code>std::swap</code> is not that bad;</p>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">y</span> <span class="o">=</span> <span class="mi">5</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Before swap:&quot;</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Before swap:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;After swap:&quot;</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;x: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; y: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">8</span><span class="code"><span class="c1"># Before swap:</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;After swap:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">9</span><span class="code"><span class="c1"># x=10 y=5</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;x: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; y: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">10</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">11</span><span class="code"><span class="c1"># After swap:</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"><span class="c1">// Before swap:</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">12</span><span class="code"><span class="c1"># x=5 y=10</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="c1">// x: 10 y: 5</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">13</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">14</span><span class="code"><span class="c1"># just a python thing</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"><span class="c1">// After swap:</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">15</span><span class="code"><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"><span class="c1">// x: 5 y: 10</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">16</span><span class="code"><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span></span></div><div class="sbs-cell empty" data-lang="C++"><span class="ln"></span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">17</span><span class="code"></span></div><div class="sbs-cell empty" data-lang="C++"><span class="ln"></span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">18</span><span class="code"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span></div><div class="sbs-cell empty" data-lang="C++"><span class="ln"></span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">19</span><span class="code"></span></div><div class="sbs-cell empty" data-lang="C++"><span class="ln"></span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">20</span><span class="code"><span class="c1"># a=4 b=3 c=2 d=1</span></span></div><div class="sbs-cell empty" data-lang="C++"><span class="ln"></span><span class="code"></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">y</span> <span class="o">=</span> <span class="mi">5</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Before swap:&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Before swap:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;After swap:&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;x: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; y: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">8</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># Before swap:</span></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;After swap:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">9</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># x=10 y=5</span></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;x: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; y: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">10</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">11</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># After swap:</span></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// Before swap:</span></span>
+<span class="sbs-lineno sbs-left">12</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># x=5 y=10</span></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// x: 10 y: 5</span></span>
+<span class="sbs-lineno sbs-left">13</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">14</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># just a python thing</span></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// After swap:</span></span>
+<span class="sbs-lineno sbs-left">15</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// x: 5 y: 10</span></span>
+<span class="sbs-lineno sbs-left">16</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span></span>
+<span class="sbs-lineno sbs-right sbs-empty"></span>
+<span class="sbs-line sbs-right sbs-empty"></span>
+<span class="sbs-lineno sbs-left">17</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right sbs-empty"></span>
+<span class="sbs-line sbs-right sbs-empty"></span>
+<span class="sbs-lineno sbs-left">18</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right sbs-empty"></span>
+<span class="sbs-line sbs-right sbs-empty"></span>
+<span class="sbs-lineno sbs-left">19</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right sbs-empty"></span>
+<span class="sbs-line sbs-right sbs-empty"></span>
+<span class="sbs-lineno sbs-left">20</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># a=4 b=3 c=2 d=1</span></span>
+<span class="sbs-lineno sbs-right sbs-empty"></span>
+<span class="sbs-line sbs-right sbs-empty"></span>
 </div>
 
 <hr />
 <h2>Class and structs</h2>
 <p>C++ <code>struct</code>s are equivalent to <code>namedtuple</code> in Python but more powerful that the <code>namedtuple</code>. The C++ <code>struct</code> can have functions, constructors and destructors.</p>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="c1"># Basic example</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">Point</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s1">&#39;Point&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">])</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"><span class="n">p</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>     <span class="c1"># instantiate with positional or keyword arguments</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="k">struct</span><span class="w"> </span><span class="nc">coordinate</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>             <span class="c1"># indexable like the plain tuple (11, 22)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">p</span>                <span class="c1"># unpack like a regular tuple</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="n">x</span><span class="p">,</span> <span class="n">y</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">7</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="w">    </span><span class="n">coordinate</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">_y</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// constructors</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">8</span><span class="code"><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span>               <span class="c1"># fields also accessible by name</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_y</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">9</span><span class="code"><span class="n">p</span>                       <span class="c1"># readable __repr__ with a name=value style</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"><span class="w">    </span><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"><span class="w">    </span><span class="n">coordinate</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">_x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">_y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_x</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_y</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"><span class="w">    </span><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">16</span><span class="code"><span class="w">    </span><span class="n">coordinate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">17</span><span class="code"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">18</span><span class="code"><span class="w">    </span><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">19</span><span class="code"><span class="w"> </span><span class="o">~</span><span class="n">coordinate</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// destructor</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">20</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">21</span><span class="code"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">22</span><span class="code"><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;(&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; , &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;)&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">23</span><span class="code"><span class="w">    </span><span class="p">}</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">24</span><span class="code"><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">25</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">26</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">27</span><span class="code"><span class="c1">// Write C++ code here</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">28</span><span class="code"><span class="n">coordinate</span><span class="w"> </span><span class="n">c1</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">29</span><span class="code"><span class="c1">// coordinate()</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">30</span><span class="code"><span class="n">c1</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">31</span><span class="code"><span class="n">c1</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">32</span><span class="code"><span class="n">c1</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">33</span><span class="code"><span class="n">c1</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">34</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">35</span><span class="code"><span class="n">coordinate</span><span class="w"> </span><span class="nf">c2</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">36</span><span class="code"><span class="c1">// coordinate(int _y): x(10)</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">37</span><span class="code"><span class="n">c2</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">38</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">39</span><span class="code"><span class="n">coordinate</span><span class="w"> </span><span class="n">c3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">40</span><span class="code"><span class="c1">// coordinate(int _x, int _y)</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">41</span><span class="code"><span class="n">c3</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">42</span><span class="code"></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># Basic example</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">Point</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s1">&#39;Point&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">])</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">p</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>     <span class="c1"># instantiate with positional or keyword arguments</span></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">struct</span><span class="w"> </span><span class="nc">coordinate</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>             <span class="c1"># indexable like the plain tuple (11, 22)</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">p</span>                <span class="c1"># unpack like a regular tuple</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">x</span><span class="p">,</span> <span class="n">y</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">7</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="n">coordinate</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">_y</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// constructors</span></span>
+<span class="sbs-lineno sbs-left">8</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span>               <span class="c1"># fields also accessible by name</span></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_y</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left">9</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">p</span>                       <span class="c1"># readable __repr__ with a name=value style</span></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="n">coordinate</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">_x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">_y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_x</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_y</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">16</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="n">coordinate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">17</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">18</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">19</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="o">~</span><span class="n">coordinate</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// destructor</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">20</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">21</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">22</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;(&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; , &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;)&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">23</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">    </span><span class="p">}</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">24</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">25</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">26</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">27</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// Write C++ code here</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">28</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">coordinate</span><span class="w"> </span><span class="n">c1</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">29</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// coordinate()</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">30</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c1</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">31</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c1</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">32</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c1</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">33</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c1</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">34</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">35</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">coordinate</span><span class="w"> </span><span class="nf">c2</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">36</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// coordinate(int _y): x(10)</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">37</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c2</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">38</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">39</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">coordinate</span><span class="w"> </span><span class="n">c3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">40</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// coordinate(int _x, int _y)</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">41</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">c3</span><span class="p">.</span><span class="n">print</span><span class="p">();</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">42</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
 </div>
 
 <hr />
@@ -382,26 +898,83 @@ Source: https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-o
 <p>Similar to Python's <code>tuple</code> type, C++ has <code>std::tuple</code> from <code>tuple</code> header and <code>pair</code> a special case of <code>tuple</code> with two elements to offer. This comes handy when a function has to return more than one value. Things of similar context can be grouped into a <code>tuple</code> or <code>pair</code>.</p>
 <p>The key difference is <code>tuple</code> in Python is immutable whereas in C++ <code>std::tuple</code> and <code>std::pair</code> are mutable containers.</p>
 <div class="sbs">
-<div class="sbs-head"><span>Python</span><span>C++</span></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">1</span><span class="code"><span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">1</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">2</span><span class="code"><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># 1, 1</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">2</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tuple&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">3</span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">3</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">4</span><span class="code"><span class="n">student</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;John Doe&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">)</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">4</span><span class="code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">5</span><span class="code"><span class="c1"># syntatic destructure</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">5</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell" data-lang="Python"><span class="ln">6</span><span class="code"><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">student</span></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">6</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">7</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">first</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// 1 1</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">8</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">9</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">10</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;John Doe&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">};</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">11</span><span class="code"></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">12</span><span class="code"><span class="cp"># syntatic destructure</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">13</span><span class="code"><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">student</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">14</span><span class="code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">15</span><span class="code"><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Name: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">16</span><span class="code"><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; Age: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">age</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">17</span><span class="code"><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; Score: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">score</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">18</span><span class="code"><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span></div></div>
-<div class="sbs-row"><div class="sbs-cell empty" data-lang="Python"><span class="ln"></span><span class="code"></span></div><div class="sbs-cell" data-lang="C++"><span class="ln">19</span><span class="code"><span class="c1">// Name: John Doe Age: 1 Score: 1.2</span></span></div></div>
+<div class="sbs-title"><span>Python</span><span>C++</span></div>
+<span class="sbs-lineno sbs-left">1</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">1</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span></span>
+<span class="sbs-lineno sbs-left">2</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># 1, 1</span></span>
+<span class="sbs-lineno sbs-right">2</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tuple&gt;</span></span>
+<span class="sbs-lineno sbs-left">3</span>
+<span class="sbs-line sbs-left" data-lang="Python"></span>
+<span class="sbs-lineno sbs-right">3</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span></span>
+<span class="sbs-lineno sbs-left">4</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">student</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;John Doe&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">)</span></span>
+<span class="sbs-lineno sbs-right">4</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></span>
+<span class="sbs-lineno sbs-left">5</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="c1"># syntatic destructure</span></span>
+<span class="sbs-lineno sbs-right">5</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left">6</span>
+<span class="sbs-line sbs-left" data-lang="Python"><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">student</span></span>
+<span class="sbs-lineno sbs-right">6</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">7</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">first</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// 1 1</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">8</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">9</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">10</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;John Doe&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">};</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">11</span>
+<span class="sbs-line sbs-right" data-lang="C++"></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">12</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="cp"># syntatic destructure</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">13</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">student</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">14</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="n">std</span><span class="o">::</span><span class="n">cout</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">15</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Name: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">16</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; Age: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">age</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">17</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; Score: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">score</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">18</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="w">   </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></span>
+<span class="sbs-lineno sbs-left sbs-empty"></span>
+<span class="sbs-line sbs-left sbs-empty"></span>
+<span class="sbs-lineno sbs-right">19</span>
+<span class="sbs-line sbs-right" data-lang="C++"><span class="c1">// Name: John Doe Age: 1 Score: 1.2</span></span>
 </div>
 
 <hr />
