@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Pattern matching in Python — Pavi</title>
+  <meta name="description" content="Structural pattern matching (PEP 636) with worked examples.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="nav-logo" href="../index.html">Pavi</a>
+      <div class="nav-links">
+        <a href="../writing.html">writing</a>
+        <a href="../about.html">about</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="wrap">
+      <header class="article-head">
+        <h1>Pattern matching in Python</h1>
+        <div class="article-meta">
+          <span>December 28, 2023</span>
+          <span class="meta-dot"></span>
+          <span>3 min read</span>
+        </div>
+      </header>
+      <article class="prose">
+<p><a href="https://peps.python.org/pep-0636/#matching-sequences">PEP-0636</a></p>
+<h2>Matching a python builtin type</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">case</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span>
+        <span class="k">case</span> <span class="n">n</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fib</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>55
+</code></pre></div>
+
+<h2>Matching a python list</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sum_list</span><span class="p">(</span><span class="n">xs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">match</span> <span class="n">xs</span><span class="p">:</span>
+        <span class="k">case</span> <span class="p">[</span><span class="n">x</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">x</span>
+        <span class="k">case</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">ys</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">sum_list</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span>
+
+<span class="k">assert</span><span class="p">(</span>
+    <span class="n">sum_list</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<h2>Matching Python enums</h2>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">enum</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weekday</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
+    <span class="n">MONDAY</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">TUESDAY</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">WEDNESDAY</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">THURSDAY</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">FRIDAY</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">SATURDAY</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">SUNDAY</span> <span class="o">=</span> <span class="mi">7</span>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_day_a_weekend</span><span class="p">(</span><span class="n">day</span><span class="p">:</span> <span class="n">Weekday</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">day</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">Weekday</span><span class="o">.</span><span class="n">SATURDAY</span> <span class="o">|</span> <span class="n">Weekday</span><span class="o">.</span><span class="n">SUNDAY</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Yippee it&#39;s </span><span class="si">{</span><span class="n">day</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;We are </span><span class="si">{</span><span class="mi">6</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">day</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> day(s) away from Saturday&quot;</span><span class="p">)</span>
+
+<span class="n">is_day_a_weekend</span><span class="p">(</span><span class="n">Weekday</span><span class="o">.</span><span class="n">FRIDAY</span><span class="p">)</span>
+<span class="n">is_day_a_weekend</span><span class="p">(</span><span class="n">Weekday</span><span class="o">.</span><span class="n">SATURDAY</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>We are 1 day(s) away from Saturday
+Yippee it&#39;s SATURDAY!
+</code></pre></div>
+
+<h2>Matching with multiple predicates and wildcards</h2>
+<p><a href="https://leetcode.com/problems/fizz-buzz/">Fizz-Buzz program</a></p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fizz_buzz</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    num == &quot;FizzBuzz&quot; if num is divisible by 3 and 5.</span>
+<span class="sd">    num == &quot;Fizz&quot; if num is divisible by 3.</span>
+<span class="sd">    num == &quot;Buzz&quot; if num is divisible by 5.</span>
+<span class="sd">    num == num (as a string) if none of the above conditions are true.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        n (int): A positive integer.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: FizzBUzz string for the num.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">match</span> <span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="mi">3</span><span class="p">,</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="k">case</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">&quot;FizzBuzz&quot;</span>
+        <span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="k">_</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">&quot;Fizz&quot;</span>
+        <span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="k">_</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">&quot;Buzz&quot;</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">=}</span><span class="s2"> </span><span class="si">{</span><span class="n">fizz_buzz</span><span class="p">(</span><span class="n">num</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>num=10 Buzz
+num=11 11
+num=12 Fizz
+num=13 13
+num=14 14
+num=15 FizzBuzz
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedtuple</span>
+<span class="n">Point</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;Point&quot;</span><span class="p">,</span> <span class="s2">&quot;x y&quot;</span><span class="p">)</span>
+<span class="n">point</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+
+<span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+    <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">b</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;nope!&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>2 4
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
+<span class="k">match</span> <span class="n">data</span><span class="p">:</span>
+    <span class="k">case</span> <span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">others</span><span class="p">}:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">{</span><span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="o">**</span><span class="n">others</span><span class="p">}:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>10
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://pavithranrao.github.io&quot;</span><span class="p">)</span>
+<span class="k">match</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">:</span>
+    <span class="k">case</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">))</span>
+    <span class="k">case</span> <span class="n">x</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">400</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTPError: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">reason</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>18586
+</code></pre></div>
+
+<h2>Matching a Python class or dataclass</h2>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Command</span><span class="p">:</span>
+    <span class="n">command_type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">command_args</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">perform_fn</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="n">Command</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">command</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">Command</span><span class="p">(</span><span class="n">command_type</span><span class="p">,</span> <span class="n">command_args</span><span class="p">)</span> <span class="k">if</span> <span class="n">command_type</span> <span class="o">==</span> <span class="s2">&quot;echo&quot;</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">command_args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;unimplemented command!&quot;</span><span class="p">)</span>
+
+<span class="n">echo</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span>
+    <span class="n">command_type</span><span class="o">=</span><span class="s2">&quot;echo&quot;</span><span class="p">,</span>
+    <span class="n">command_args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">perform_fn</span><span class="p">(</span><span class="n">echo</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>Hello, World!
+</code></pre></div>
+
+<h2>Foot Note</h2>
+<p>I also found these blogs useful:</p>
+<ul>
+<li><a href="https://benhoyt.com/writings/python-pattern-matching/">Ben Hoyt's Structural pattern matching in Python 3.10</a></li>
+<li><a href="https://www.inspiredpython.com/course/pattern-matching/mastering-structural-pattern-matching">Inspired Python's Mastering Structural Pattern Matching</a></li>
+</ul>
+      </article>
+      <p class="back-link"><a href="../writing.html">← All writing</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <p class="site-footer-brand">Pavi's Garden</p>
+        <nav class="site-footer-links">
+          <a href="../writing.html">Writing</a>
+          <a href="../about.html">About</a>
+          <a href="https://github.com/pavithranrao" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+      <p class="site-footer-note">© 2026 Pavithran Ramachandran</p>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

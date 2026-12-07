@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>LoRA, illustrated — Pavi</title>
+  <meta name="description" content="An interactive demo of low-rank adaptation: freeze W, learn B×A.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="nav-logo" href="../index.html">Pavi</a>
+      <div class="nav-links">
+        <a href="../writing.html">writing</a>
+        <a href="../about.html">about</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="wrap">
+      <header class="article-head">
+        <h1>LoRA, illustrated</h1>
+        <div class="article-meta">
+          <span>July 19, 2026</span>
+          <span class="meta-dot"></span>
+          <span>4 min read</span>
+        </div>
+      </header>
+      <article class="prose">
+<p>
+LoRA (<strong>Low-Rank Adaptation</strong>) is a parameter-efficient fine-tuning method for large
+language models. Instead of updating a big weight matrix <strong>W</strong> directly, it
+<strong>freezes W</strong> and learns a low-rank update <span class="value">ΔW = B × A</span>.
+This dramatically reduces the number of trainable parameters — play with the demo below to see why.
+</p>
+
+<div class="demo-card">
+  <svg id="arrow-overlay" width="100%" height="100%"
+       style="position:absolute; top:0; left:0; pointer-events:none; z-index:20;"></svg>
+
+  <div class="demo-controls">
+    <div class="control-group">
+      <label for="rank-select">Rank (r):</label>
+      <select id="rank-select">
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="alpha-slider">Scaling (α):</label>
+      <input type="range" id="alpha-slider" min="0.1" max="5" step="0.1" value="1.5" style="width:120px;">
+      <span id="alpha-value" style="font-weight:700; min-width:34px; color:var(--hl); font-family:'JetBrains Mono',monospace;">1.5</span>
+    </div>
+
+    <button id="random-btn" class="demo-btn">Randomize all</button>
+    <button id="reset-btn" class="demo-btn secondary">Reset</button>
+  </div>
+
+  <div style="position:relative; margin-top:28px;">
+    <div class="matrices-row">
+
+      <!-- A and B grouped (left side) -->
+      <div style="display:flex; gap:40px; align-items:flex-start;">
+        <div class="matrix-wrapper">
+          <div class="matrix-label">
+            <span class="swatch" style="background:#d1fae5;"></span>
+            <span><strong>A</strong> (8×r)</span>
+          </div>
+          <div id="a-matrix" class="matrix-grid"></div>
+          <div class="heatmap-label">low-rank adapter A — editable</div>
+        </div>
+
+        <div class="matrix-wrapper">
+          <div class="matrix-label">
+            <span class="swatch" style="background:#fef3c7;"></span>
+            <span><strong>B</strong> (r×8)</span>
+          </div>
+          <div id="b-matrix" class="matrix-grid"></div>
+          <div class="heatmap-label">low-rank adapter B — editable</div>
+        </div>
+      </div>
+
+      <!-- W + αΔW → W′ flow -->
+      <div style="display:flex; flex-direction:column; gap:18px; align-items:center;">
+
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="matrix-wrapper">
+            <div class="matrix-label">
+              <span class="swatch" style="background:#dbeafe;"></span>
+              <span><strong>W</strong></span>
+            </div>
+            <div id="w-matrix" class="matrix-grid" style="grid-template-columns:repeat(8,1fr);"></div>
+            <div class="heatmap-label">original, frozen</div>
+          </div>
+
+          <div style="font-size:2rem; color:var(--muted); font-weight:300; margin-top:22px;">+</div>
+
+          <div class="matrix-wrapper">
+            <div class="matrix-label">
+              <span class="swatch" style="background:#fed7aa;"></span>
+              <span><strong>αΔW</strong> = α(A × B)</span>
+            </div>
+            <div id="delta-matrix" class="matrix-grid" style="grid-template-columns:repeat(8,1fr);"></div>
+            <div class="heatmap-label">scaled update — hover me</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:120px;"></div>
+
+          <div style="display:flex; flex-direction:column; align-items:center; margin-top:-8px;">
+            <div style="font-size:2.1rem; color:var(--muted); font-weight:300; line-height:1;">↓</div>
+            <div style="font-size:0.72rem; color:var(--muted); white-space:nowrap; margin-top:-2px; font-style:italic;">
+              W′ = W + αΔW
+            </div>
+          </div>
+
+          <div class="matrix-wrapper">
+            <div class="matrix-label">
+              <span class="swatch" style="background:#fecaca;"></span>
+              <span><strong>W′</strong></span>
+            </div>
+            <div id="adapted-matrix" class="matrix-grid" style="grid-template-columns:repeat(8,1fr);"></div>
+            <div class="heatmap-label">adapted weights — hover me</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="demo-legend">
+      <span>low</span>
+      <div class="legend-gradient"></div>
+      <span>high</span>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center; font-size:0.92rem; font-style:italic; color:var(--muted); margin-top:1em;">
+  Edit values in A and B to instantly see how the low-rank update changes ΔW and the final model.
+  Hover ΔW or W′ to trace where each value comes from.
+</p>
+
+<h2>How to read the demo</h2>
+<ul>
+  <li><strong>Rank (r)</strong> — the width of the bottleneck. The update ΔW is constrained to rank
+      <em>r</em>, so only 8r + r8 = 16r numbers are trained instead of all 64 of W. Push r up and watch
+      how much richer ΔW can get.</li>
+  <li><strong>Scaling (α)</strong> — how strongly the update is applied: W′ = W + α·(B × A).
+      Slide it toward 5 and the adapted weights drift far from W; toward 0 and they snap back.</li>
+  <li><strong>Editable cells</strong> — A and B are the only things “training”. Change any value and
+      ΔW and W′ recompute instantly, just like a training step would.</li>
+</ul>
+
+<h2>The math, in one line</h2>
+<p class="math-line">W′ = W + ΔW = W + α·(B × A)</p>
+<p>
+Because B is r×8 and A is 8×r, their product B × A can only ever have rank r. The bet LoRA makes is
+that the <em>change</em> a fine-tune needs lives in a low-dimensional subspace — so a rank-2 update is
+often enough to teach a model a new task.
+</p>
+
+<h2>Why people like it</h2>
+<ul>
+  <li><strong>Parameter efficiency</strong> — only A and B are trained; W (billions of numbers in a
+      real model) stays untouched.</li>
+  <li><strong>Memory efficiency</strong> — store a tiny LoRA per task instead of a full copy of the
+      model.</li>
+  <li><strong>No inference latency</strong> — LoRA weights can be merged into W (W′) before serving,
+      so it runs at full speed.</li>
+  <li><strong>Task switching</strong> — swap adapters at load time to repoint the same base model at
+      a different task.</li>
+</ul>
+
+<script>
+    // Generate random matrix
+    function generateRandomMatrix(rows, cols, scale = 1) {
+        const matrix = [];
+        for (let i = 0; i < rows; i++) {
+            const row = [];
+            for (let j = 0; j < cols; j++) {
+                row.push((Math.random() * 2 - 1) * scale);
+            }
+            matrix.push(row);
+        }
+        return matrix;
+    }
+
+    // Pastel multi-color palette: white → blue → green → yellow → orange → red → purple
+    const pastelColors = [
+        [255, 255, 255],
+        [212, 230, 241],
+        [213, 245, 227],
+        [252, 243, 207],
+        [253, 235, 208],
+        [250, 219, 216],
+        [232, 218, 239],
+    ];
+
+    function getPastelColor(value, minVal, maxVal) {
+        const range = maxVal - minVal || 1;
+        let normalized = Math.max(0, Math.min(1, (value - minVal) / range));
+
+        const numStops = pastelColors.length - 1;
+        const scaled = normalized * numStops;
+        const index = Math.floor(scaled);
+        const t = scaled - index;
+
+        const c1 = pastelColors[Math.min(index, numStops)];
+        const c2 = pastelColors[Math.min(index + 1, numStops)];
+
+        const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+        const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+        const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // Global state
+    let W = generateRandomMatrix(8, 8, 1.5);
+    let A = generateRandomMatrix(8, 2, 0.9);
+    let B = generateRandomMatrix(2, 8, 0.9);
+
+    let currentRank = 2;
+    let currentAlpha = 1.5;
+
+    function computeDeltaW(Amat, Bmat) {
+        const n = Amat.length;
+        const r = Amat[0].length;
+        const m = Bmat[0].length;
+
+        const delta = Array.from({ length: n }, () => Array(m).fill(0));
+
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < m; j++) {
+                let sum = 0;
+                for (let k = 0; k < r; k++) {
+                    sum += Amat[i][k] * Bmat[k][j];
+                }
+                delta[i][j] = sum;
+            }
+        }
+        return delta;
+    }
+
+    function getGlobalMinMax() {
+        let allValues = [];
+        W.flat().forEach(v => allValues.push(v));
+        A.flat().forEach(v => allValues.push(v));
+        B.flat().forEach(v => allValues.push(v));
+
+        const delta = computeDeltaW(A, B);
+        delta.flat().forEach(v => allValues.push(v));
+
+        const adapted = W.map((row, i) =>
+            row.map((val, j) => val + currentAlpha * delta[i][j])
+        );
+        adapted.flat().forEach(v => allValues.push(v));
+
+        return { min: Math.min(...allValues), max: Math.max(...allValues) };
+    }
+
+    function renderHeatmap(containerId, matrix, isEditable = false) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.innerHTML = '';
+        const { min, max } = getGlobalMinMax();
+        const cols = matrix[0].length;
+
+        container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+        matrix.forEach((row, i) => {
+            row.forEach((val, j) => {
+                const cell = document.createElement('div');
+                cell.className = 'matrix-cell';
+                cell.dataset.i = i;
+                cell.dataset.j = j;
+                cell.dataset.matrix = containerId;
+
+                const color = getPastelColor(val, min, max);
+                cell.style.backgroundColor = color;
+
+                if (isEditable) {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = val.toFixed(2);
+                    input.className = 'matrix-input';
+
+                    input.onblur = () => {
+                        const newVal = parseFloat(input.value) || 0;
+                        matrix[i][j] = newVal;
+                        renderAll();
+                    };
+
+                    input.onkeydown = (e) => {
+                        if (e.key === 'Enter') input.blur();
+                    };
+
+                    cell.appendChild(input);
+                } else {
+                    cell.textContent = val.toFixed(1);
+                }
+
+                container.appendChild(cell);
+            });
+        });
+
+        addHoverListeners(containerId, matrix);
+    }
+
+    function addHoverListeners(containerId, matrix) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        const cells = container.querySelectorAll('.matrix-cell');
+
+        cells.forEach(cell => {
+            const i = parseInt(cell.dataset.i);
+            const j = parseInt(cell.dataset.j);
+
+            if (containerId === 'delta-matrix') {
+                cell.onmouseenter = () => showDeltaArrows(i, j);
+                cell.onmouseleave = clearArrows;
+            }
+
+            if (containerId === 'adapted-matrix') {
+                cell.onmouseenter = () => showAdaptedArrows(i, j);
+                cell.onmouseleave = clearArrows;
+            }
+        });
+    }
+
+    function showDeltaArrows(i, j) {
+        const svg = document.getElementById('arrow-overlay');
+        svg.innerHTML = '';
+
+        const aContainer = document.getElementById('a-matrix');
+        const bContainer = document.getElementById('b-matrix');
+        const deltaContainer = document.getElementById('delta-matrix');
+
+        for (let k = 0; k < currentRank; k++) {
+            const aCell = aContainer.querySelector(`[data-i="${i}"][data-j="${k}"]`);
+            const deltaCell = deltaContainer.querySelector(`[data-i="${i}"][data-j="${j}"]`);
+            if (aCell && deltaCell) drawArrow(svg, aCell, deltaCell, '#10b981');
+        }
+
+        for (let k = 0; k < currentRank; k++) {
+            const bCell = bContainer.querySelector(`[data-i="${k}"][data-j="${j}"]`);
+            const deltaCell = deltaContainer.querySelector(`[data-i="${i}"][data-j="${j}"]`);
+            if (bCell && deltaCell) drawArrow(svg, bCell, deltaCell, '#f59e0b');
+        }
+    }
+
+    function showAdaptedArrows(i, j) {
+        const svg = document.getElementById('arrow-overlay');
+        svg.innerHTML = '';
+
+        const wContainer = document.getElementById('w-matrix');
+        const deltaContainer = document.getElementById('delta-matrix');
+        const adaptedContainer = document.getElementById('adapted-matrix');
+        const aContainer = document.getElementById('a-matrix');
+        const bContainer = document.getElementById('b-matrix');
+
+        const wCell = wContainer.querySelector(`[data-i="${i}"][data-j="${j}"]`);
+        const adaptedCell = adaptedContainer.querySelector(`[data-i="${i}"][data-j="${j}"]`);
+        if (wCell && adaptedCell) drawArrow(svg, wCell, adaptedCell, '#3b82f6');
+
+        const deltaCell = deltaContainer.querySelector(`[data-i="${i}"][data-j="${j}"]`);
+        if (deltaCell && adaptedCell) drawArrow(svg, deltaCell, adaptedCell, '#9a5b2e');
+
+        if (deltaCell) {
+            for (let k = 0; k < currentRank; k++) {
+                const aCell = aContainer.querySelector(`[data-i="${i}"][data-j="${k}"]`);
+                if (aCell) drawArrow(svg, aCell, deltaCell, '#10b981');
+
+                const bCell = bContainer.querySelector(`[data-i="${k}"][data-j="${j}"]`);
+                if (bCell) drawArrow(svg, bCell, deltaCell, '#f59e0b');
+            }
+        }
+    }
+
+    function drawArrow(svg, fromEl, toEl, color) {
+        const fromRect = fromEl.getBoundingClientRect();
+        const toRect = toEl.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+
+        const x1 = fromRect.left + fromRect.width / 2 - svgRect.left;
+        const y1 = fromRect.top + fromRect.height / 2 - svgRect.top;
+        const x2 = toRect.left + toRect.width / 2 - svgRect.left;
+        const y2 = toRect.top + toRect.height / 2 - svgRect.top;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1);
+        line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2);
+        line.setAttribute("y2", y2);
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", "2.5");
+        line.setAttribute("stroke-opacity", "0.9");
+        line.setAttribute("stroke-dasharray", "5,3");
+
+        svg.appendChild(line);
+    }
+
+    function clearArrows() {
+        const svg = document.getElementById('arrow-overlay');
+        if (svg) svg.innerHTML = '';
+    }
+
+    function renderAll() {
+        renderHeatmap('w-matrix', W);
+        renderHeatmap('a-matrix', A, true);
+        renderHeatmap('b-matrix', B, true);
+
+        const delta = computeDeltaW(A, B);
+        renderHeatmap('delta-matrix', delta);
+
+        const adapted = W.map((row, i) =>
+            row.map((val, j) => val + currentAlpha * delta[i][j])
+        );
+        renderHeatmap('adapted-matrix', adapted);
+    }
+
+    function updateRank(newRank) {
+        currentRank = newRank;
+        A = generateRandomMatrix(8, newRank, 0.9);
+        B = generateRandomMatrix(newRank, 8, 0.9);
+        renderAll();
+    }
+
+    function init() {
+        const rankSelect = document.getElementById('rank-select');
+        rankSelect.value = currentRank;
+        rankSelect.onchange = () => updateRank(parseInt(rankSelect.value));
+
+        const alphaSlider = document.getElementById('alpha-slider');
+        const alphaValue = document.getElementById('alpha-value');
+
+        alphaSlider.value = currentAlpha;
+        alphaValue.textContent = currentAlpha;
+
+        alphaSlider.oninput = () => {
+            currentAlpha = parseFloat(alphaSlider.value);
+            alphaValue.textContent = currentAlpha;
+            renderAll();
+        };
+
+        document.getElementById('random-btn').onclick = () => {
+            W = generateRandomMatrix(8, 8, 1.5);
+            A = generateRandomMatrix(8, currentRank, 0.9);
+            B = generateRandomMatrix(currentRank, 8, 0.9);
+            renderAll();
+        };
+
+        document.getElementById('reset-btn').onclick = () => {
+            W = generateRandomMatrix(8, 8, 1.5);
+            A = generateRandomMatrix(8, currentRank, 0.9);
+            B = generateRandomMatrix(currentRank, 8, 0.9);
+            currentAlpha = 1.5;
+            alphaSlider.value = 1.5;
+            alphaValue.textContent = '1.5';
+            renderAll();
+        };
+
+        renderAll();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+</script>
+      </article>
+      <p class="back-link"><a href="../writing.html">← All writing</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <p class="site-footer-brand">Pavi's Garden</p>
+        <nav class="site-footer-links">
+          <a href="../writing.html">Writing</a>
+          <a href="../about.html">About</a>
+          <a href="https://github.com/pavithranrao" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+      <p class="site-footer-note">© 2026 Pavithran Ramachandran</p>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>
