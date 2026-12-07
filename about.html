@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <script>document.documentElement.setAttribute("data-theme",function(){var t;try{t=localStorage.getItem("theme")}catch(e){}var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);return d?"dark":"light"}());</script>
   <title>About — Pavi</title>
   <meta name="description" content="About Pavi — software engineer working on ML and data infrastructure.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
+
 <body>
   <nav class="site-nav">
     <div class="site-nav-inner">
@@ -19,6 +24,11 @@
       <div class="nav-links">
         <a href="writing.html">writing</a>
         <a href="about.html" class="active">about</a>
+              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">
+                    <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+                  </button>
       </div>
     </div>
   </nav>
@@ -33,9 +43,6 @@
       <div class="page-body">
         <p>
           I'm a software engineer mostly experienced in machine learning and data infrastructure.
-          This site is my digital garden — a place to grow notes and experiments in public,
-          inspired by gardens like
-          <a href="https://lyz-code.github.io/blue-book/" target="_blank" rel="noreferrer">Lyz's Blue Book</a>.
         </p>
 
         <section class="section">
@@ -43,9 +50,14 @@
             <h2>Elsewhere</h2>
           </div>
           <ul class="about-list">
-            <li><span class="label">GitHub</span><a href="https://github.com/pavithranrao/" target="_blank" rel="noreferrer">github.com/pavithranrao</a></li>
-            <li><span class="label">Stack Overflow</span><a href="https://stackoverflow.com/users/7991002/pavithran-ramachandran" target="_blank" rel="noreferrer">users/7991002/pavithran-ramachandran</a></li>
-            <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank" rel="noreferrer">in/pavithran-ramachandran</a></li>
+            <li><span class="label">GitHub</span><a href="https://github.com/pavithranrao/" target="_blank"
+                rel="noreferrer">github.com/pavithranrao</a></li>
+            <li><span class="label">Stack Overflow</span><a
+                href="https://stackoverflow.com/users/7991002/pavithran-ramachandran" target="_blank"
+                rel="noreferrer">users/7991002/pavithran-ramachandran</a></li>
+            <li><span class="label">LinkedIn</span><a
+                href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank"
+                rel="noreferrer">in/pavithran-ramachandran</a></li>
           </ul>
         </section>
 
@@ -54,7 +66,8 @@
             <h2>Contact</h2>
           </div>
           <ul class="about-list">
-            <li><span class="label">Mail</span><a href="mailto:pavithran38@ptuniv.edu.in?subject=Hey">pavithran38@ptuniv.edu.in</a></li>
+            <li><span class="label">Mail</span><a
+                href="mailto:pavithran38@ptuniv.edu.in?subject=Hey">pavithran38@ptuniv.edu.in</a></li>
           </ul>
         </section>
       </div>
@@ -69,11 +82,13 @@
           <a href="writing.html">Writing</a>
           <a href="about.html">About</a>
           <a href="https://github.com/pavithranrao" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/pavithran-ramachandran-9042aaa1/" target="_blank"
+            rel="noreferrer">LinkedIn</a>
         </nav>
       </div>
       <p class="site-footer-note">© 2026 Pavithran Ramachandran</p>
     </div>
   </footer>
 </body>
+
 </html>

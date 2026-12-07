@@ -22,24 +22,22 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #17150f;
-    --paper-soft: #201d16;
-    --ink: #e8e4da;
-    --ink-soft: #b8b1a3;
-    --muted: #8d8779;
-    --accent: #a8927a;
-    --accent-light: #8a775f;
-    --line: #2e2a22;
-    --line-strong: #3d382e;
-    --link: #7fa0b0;
-    --link-hover: #a3c0cd;
-    --hl: #cf9058;
-    --dot: #8d877933;
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
-    color-scheme: dark;
-  }
+html[data-theme="dark"] {
+  --paper: #17150f;
+  --paper-soft: #201d16;
+  --ink: #e8e4da;
+  --ink-soft: #b8b1a3;
+  --muted: #8d8779;
+  --accent: #a8927a;
+  --accent-light: #8a775f;
+  --line: #2e2a22;
+  --line-strong: #3d382e;
+  --link: #7fa0b0;
+  --link-hover: #a3c0cd;
+  --hl: #cf9058;
+  --dot: #8d877933;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
 /* ---------- base ---------- */
@@ -116,10 +114,8 @@ a:hover {
   transition: background 0.3s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .site-nav {
-    background: rgba(23, 21, 15, 0.85);
-  }
+html[data-theme="dark"] .site-nav {
+  background: rgba(23, 21, 15, 0.85);
 }
 
 .site-nav-inner {
@@ -166,6 +162,41 @@ a:hover {
 
 .nav-links a.active {
   color: var(--accent);
+}
+
+/* theme toggle */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, transform 0.2s var(--ease-out);
+}
+
+.theme-toggle:hover {
+  color: var(--hl);
+  border-color: var(--accent-light);
+  transform: rotate(15deg);
+}
+
+.theme-toggle svg {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+.theme-toggle[data-mode="auto"] svg.icon-auto,
+.theme-toggle[data-mode="light"] svg.icon-sun,
+.theme-toggle[data-mode="dark"] svg.icon-moon {
+  display: block;
 }
 
 /* ---------- hero ---------- */
@@ -791,13 +822,12 @@ a:hover {
       #ffffff, #dbeafe, #d1fae5, #fef3c7, #fed7aa, #fecaca, #e0e7ff);
 }
 
-@media (prefers-color-scheme: dark) {
-  .matrix-grid {
-    background: #211e17;
-  }
-  .legend-gradient {
-    filter: brightness(0.85);
-  }
+html[data-theme="dark"] .matrix-grid {
+  background: #211e17;
+}
+
+html[data-theme="dark"] .legend-gradient {
+  filter: brightness(0.85);
 }
 
 .value {
