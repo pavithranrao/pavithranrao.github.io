@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <script>document.documentElement.setAttribute("data-theme",function(){var t;try{t=localStorage.getItem("theme")}catch(e){}var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);return d?"dark":"light"}());</script>
-  <title>LoRA, illustrated — Pavi</title>
+  <title>LoRA, illustrated · Pavi</title>
   <meta name="description" content="An interactive demo of low-rank adaptation: freeze W, learn B×A.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
 LoRA (<strong>Low-Rank Adaptation</strong>) is a parameter-efficient fine-tuning method for large
 language models. Instead of updating a big weight matrix <strong>W</strong> directly, it
 <strong>freezes W</strong> and learns a low-rank update <span class="value">ΔW = B × A</span>.
-This dramatically reduces the number of trainable parameters — play with the demo below to see why.
+This dramatically reduces the number of trainable parameters. Play with the demo below to see why.
 </p>
 
 <div class="demo-card">
@@ -84,7 +84,7 @@ This dramatically reduces the number of trainable parameters — play with the d
             <span><strong>A</strong> (8×r)</span>
           </div>
           <div id="a-matrix" class="matrix-grid"></div>
-          <div class="heatmap-label">low-rank adapter A — editable</div>
+          <div class="heatmap-label">low-rank adapter A (editable)</div>
         </div>
 
         <div class="matrix-wrapper">
@@ -93,7 +93,7 @@ This dramatically reduces the number of trainable parameters — play with the d
             <span><strong>B</strong> (r×8)</span>
           </div>
           <div id="b-matrix" class="matrix-grid"></div>
-          <div class="heatmap-label">low-rank adapter B — editable</div>
+          <div class="heatmap-label">low-rank adapter B (editable)</div>
         </div>
       </div>
 
@@ -118,7 +118,7 @@ This dramatically reduces the number of trainable parameters — play with the d
               <span><strong>αΔW</strong> = α(A × B)</span>
             </div>
             <div id="delta-matrix" class="matrix-grid" style="grid-template-columns:repeat(8,1fr);"></div>
-            <div class="heatmap-label">scaled update — hover me</div>
+            <div class="heatmap-label">scaled update (hover me)</div>
           </div>
         </div>
 
@@ -138,7 +138,7 @@ This dramatically reduces the number of trainable parameters — play with the d
               <span><strong>W′</strong></span>
             </div>
             <div id="adapted-matrix" class="matrix-grid" style="grid-template-columns:repeat(8,1fr);"></div>
-            <div class="heatmap-label">adapted weights — hover me</div>
+            <div class="heatmap-label">adapted weights (hover me)</div>
           </div>
         </div>
 
@@ -160,32 +160,32 @@ This dramatically reduces the number of trainable parameters — play with the d
 
 <h2>How to read the demo</h2>
 <ul>
-  <li><strong>Rank (r)</strong> — the width of the bottleneck. The update ΔW is constrained to rank
-      <em>r</em>, so only 8r + r8 = 16r numbers are trained instead of all 64 of W. Push r up and watch
-      how much richer ΔW can get.</li>
-  <li><strong>Scaling (α)</strong> — how strongly the update is applied: W′ = W + α·(B × A).
-      Slide it toward 5 and the adapted weights drift far from W; toward 0 and they snap back.</li>
-  <li><strong>Editable cells</strong> — A and B are the only things “training”. Change any value and
-      ΔW and W′ recompute instantly, just like a training step would.</li>
+  <li><strong>Rank (r)</strong> is the width of the bottleneck. The update ΔW is constrained to rank
+      <em>r</em>, so only 8r + r8 = 16r numbers get trained instead of all 64 of W. Push r up and
+      watch ΔW get richer.</li>
+  <li><strong>Scaling (α)</strong> controls how strongly the update is applied: W′ = W + α·(B × A).
+      Slide it toward 5 and the adapted weights drift far from W. Slide it to 0 and they snap back.</li>
+  <li><strong>The editable cells</strong>: A and B are the only things that “train”. Change any value
+      and ΔW and W′ recompute instantly, like a tiny training step.</li>
 </ul>
 
 <h2>The math, in one line</h2>
 <p class="math-line">W′ = W + ΔW = W + α·(B × A)</p>
 <p>
 Because B is r×8 and A is 8×r, their product B × A can only ever have rank r. The bet LoRA makes is
-that the <em>change</em> a fine-tune needs lives in a low-dimensional subspace — so a rank-2 update is
-often enough to teach a model a new task.
+that the <em>change</em> a fine-tune needs lives in a low-dimensional subspace. That means a rank-2
+update is often enough to teach a model a new task.
 </p>
 
 <h2>Why people like it</h2>
 <ul>
-  <li><strong>Parameter efficiency</strong> — only A and B are trained; W (billions of numbers in a
-      real model) stays untouched.</li>
-  <li><strong>Memory efficiency</strong> — store a tiny LoRA per task instead of a full copy of the
+  <li><strong>Parameter efficiency</strong>: only A and B get trained. W, which is billions of
+      numbers in a real model, stays untouched.</li>
+  <li><strong>Memory efficiency</strong>: keep a tiny LoRA per task instead of a full copy of the
       model.</li>
-  <li><strong>No inference latency</strong> — LoRA weights can be merged into W (W′) before serving,
-      so it runs at full speed.</li>
-  <li><strong>Task switching</strong> — swap adapters at load time to repoint the same base model at
+  <li><strong>No inference latency</strong>: merge the LoRA into W before serving and the model runs
+      at full speed.</li>
+  <li><strong>Task switching</strong>: swap adapters at load time and the same base model points at
       a different task.</li>
 </ul>
 

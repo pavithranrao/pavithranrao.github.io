@@ -1,4 +1,4 @@
-// Pavi's garden — copy buttons + theme toggle (auto → light → dark).
+// Pavi's garden: copy buttons + theme toggle (auto → light → dark).
 (function () {
   // ---------- theme ----------
   var media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -12,7 +12,7 @@
     try {
       if (value === 'auto') localStorage.removeItem('theme');
       else localStorage.setItem('theme', value);
-    } catch (e) { /* private mode etc. — ignore */ }
+    } catch (e) { /* private mode etc., ignore */ }
   }
 
   function effective() {
