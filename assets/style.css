@@ -654,6 +654,112 @@ html[data-theme="dark"] .site-nav {
   }
 }
 
+/* ---------- side-by-side code comparison (GitHub split view) ---------- */
+
+.sbs {
+  margin-top: 1em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.sbs-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper-soft);
+  border-bottom: 1px solid var(--line);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.sbs-head span {
+  padding: 6px 14px 4px;
+}
+
+.sbs-head span + span {
+  border-left: 1px solid var(--line);
+}
+
+.sbs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.sbs-row + .sbs-row {
+  border-top: 1px solid var(--line);
+}
+
+.sbs-cell {
+  display: flex;
+  min-width: 0;
+  min-height: 1.6em;
+  padding: 1px 0;
+}
+
+.sbs-cell + .sbs-cell {
+  border-left: 1px solid var(--line);
+}
+
+.sbs-cell .ln {
+  flex: none;
+  width: 2.6em;
+  padding-right: 10px;
+  text-align: right;
+  color: var(--accent-light);
+  opacity: 0.75;
+  user-select: none;
+}
+
+.sbs-cell .code {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sbs-cell.empty {
+  background: var(--paper-soft);
+}
+
+.sbs-cell::before {
+  content: none;
+}
+
+@media (max-width: 640px) {
+  .sbs {
+    font-size: 0.72rem;
+  }
+  .sbs-head {
+    display: none;
+  }
+  .sbs-row {
+    grid-template-columns: 1fr;
+  }
+  .sbs-cell + .sbs-cell {
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .sbs-cell::before {
+    content: attr(data-lang);
+    display: block;
+    width: 100%;
+    padding: 3px 12px 2px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border-bottom: 1px dotted var(--line);
+  }
+}
+
 /* ---------- LoRA demo (reskinned from the original interactive page) --- */
 
 .demo-card {

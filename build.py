@@ -11,7 +11,9 @@ import re
 from pathlib import Path
 
 import markdown
+from pygments import highlight as _highlight
 from pygments.formatters import HtmlFormatter
+from pygments.lexers import CppLexer, PythonLexer
 
 ROOT = Path(__file__).parent
 
@@ -45,10 +47,101 @@ POSTS = [
 MD_EXTENSIONS = ["fenced_code", "codehilite", "tables", "sane_lists"]
 MD_CONFIG = {"codehilite": {"css_class": "codehilite", "guess_lang": False}}
 
+_FMT = HtmlFormatter(nowrap=True)
+_PY = PythonLexer()
+_CPP = CppLexer()
+
+
+def _hl(line: str, lexer) -> str:
+    """One highlighted code line, no wrapper element."""
+    line = line.rstrip()
+    if not line:
+        return ""
+    return _highlight(line, lexer, _FMT).rstrip("\n")
+
+
+def sbs_html(py_code: list, cpp_code: list) -> str:
+    """GitHub split-view style table: Python left, C++ right, row aligned."""
+    n = max(len(py_code), len(cpp_code))
+    rows = []
+    for i in range(n):
+        cells = []
+        for lang, code, lexer in (("Python", py_code, _PY), ("C++", cpp_code, _CPP)):
+            if i < len(code):
+                ln = f'<span class="ln">{i + 1}</span>'
+                body = f'<span class="code">{_hl(code[i], lexer)}</span>'
+                cells.append(f'<div class="sbs-cell" data-lang="{lang}">{ln}{body}</div>')
+            else:
+                # shorter side gets a padded pane, like GitHub's empty diff half
+                cells.append(f'<div class="sbs-cell empty" data-lang="{lang}">'
+                             '<span class="ln"></span><span class="code"></span></div>')
+        rows.append('<div class="sbs-row">' + "".join(cells) + "</div>")
+    return (
+        '<div class="sbs">\n'
+        '<div class="sbs-head"><span>Python</span><span>C++</span></div>\n'
+        + "\n".join(rows)
+        + "\n</div>"
+    )
+
+
+def pair_to_sbs(text: str) -> str:
+    """Swap each adjacent python/cpp fence pair for a side-by-side table.
+    Pairs separated by prose are left alone; stray 'Python'/'C++' label
+    lines are dropped since the table headers carry that info now."""
+    lines = text.split("\n")
+    blocks = []
+    i = 0
+    while i < len(lines):
+        m = re.match(r"^```(\w+)\s*$", lines[i])
+        if m:
+            j = i + 1
+            code = []
+            while j < len(lines) and not lines[j].startswith("```"):
+                code.append(lines[j])
+                j += 1
+            blocks.append({"open": i, "lang": m.group(1), "code": code, "close": j})
+            i = j + 1
+        else:
+            i += 1
+
+    merges, used = [], set()
+    for idx, b in enumerate(blocks):
+        if b["lang"] != "python" or id(b) in used:
+            continue
+        nxt = next((c for c in blocks[idx + 1:] if id(c) not in used), None)
+        if not nxt or nxt["lang"] != "cpp":
+            continue
+        between = lines[b["close"] + 1:nxt["open"]]
+        if not all(l.strip() in ("", "C++") for l in between):
+            continue
+        merges.append((b, nxt))
+        used.add(id(b))
+        used.add(id(nxt))
+
+    replacements = []
+    for py, cpp in merges:
+        start = py["open"]
+        k = start - 1
+        while k >= 0 and lines[k].strip() == "":
+            k -= 1
+        if k >= 0 and lines[k].strip() == "Python":
+            start = k
+        replacements.append((start, cpp["close"] + 1, sbs_html(py["code"], cpp["code"])))
+
+    out, prev = [], 0
+    for s, e, txt in sorted(replacements):
+        out += lines[prev:s]
+        out += [txt, ""]
+        prev = e
+    out += lines[prev:]
+    out = [l for l in out if l.strip() not in ("Python", "C++")]
+    return "\n".join(out)
+
 
 def md_to_html(text: str) -> str:
     """Markdown -> HTML, stripping a leading H1 (the template renders it)."""
     text = re.sub(r"\A#\s+[^\n]*\n+", "", text.lstrip())
+    text = pair_to_sbs(text)
     return markdown.markdown(text, extensions=MD_EXTENSIONS, extension_configs=MD_CONFIG)
 
 
